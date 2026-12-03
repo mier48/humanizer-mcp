@@ -1,0 +1,76 @@
+[
+  {
+    "id": "en.lexicon.gb_organization.001",
+    "language": "en-GB",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "organization"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "neutral",
+      "technical",
+      "email",
+      "conversational",
+      "academic",
+      "marketing",
+      "legal"
+    ],
+    "message": "The term may be out of step with the selected regional spelling.",
+    "suggestion": "Review «organisation» where the term is ordinary prose.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The organization opened a new office near the harbour.",
+        "expected": "review"
+      },
+      {
+        "input": "The organisation opened a new office near the harbour.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.lexicon.gb_center.001",
+    "language": "en-GB",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "city center"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "neutral",
+      "technical",
+      "email",
+      "conversational",
+      "academic",
+      "marketing",
+      "legal"
+    ],
+    "message": "The term may be out of step with the selected regional spelling.",
+    "suggestion": "Review «city centre» where the term is ordinary prose.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The exhibition is in the city center this year.",
+        "expected": "review"
+      },
+      {
+        "input": "The exhibition is in the city centre this year.",
+        "expected": "no_match"
+      }
+    ]
+  }
+]

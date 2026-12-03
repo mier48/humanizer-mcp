@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "license": "MIT",
+  "source": "Original texts and annotations",
+  "datasets": {
+    "corpus/prose.jsonl": {
+      "documents": 144,
+      "languages": {"es": 72, "en": 72},
+      "genres": ["technical", "email", "blog", "marketing", "academic", "conversational"],
+      "calibration": 48,
+      "evaluation": 96,
+      "method": "Distinct prose passages. Half of each genre and language split has three controlled intra-sentence spacing faults. Exact source-offset patches are annotated."
+    },
+    "corpus/structured.jsonl": {
+      "documents": 30,
+      "evaluation": 30,
+      "method": "Fifteen structure types paired with Spanish and English prose. Exact protected literals and exact expected output are annotated."
+    },
+    "corpus/adversarial.jsonl": {
+      "documents": 26,
+      "evaluation": 26,
+      "method": "Annotated critical mutations of facts, quantities, Markdown structure, or protected regions. These documents are separate from prose precision counts."
+    }
+  }
+}

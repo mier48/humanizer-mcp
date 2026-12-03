@@ -1,0 +1,871 @@
+[
+  {
+    "id": "en.verbosity.metadiscourse.001",
+    "language": "en",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "it is worth pointing out that"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "The lead-in delays the assertion.",
+    "suggestion": "Keep the emphasis where it introduces a genuine exception.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "It is worth pointing out that the switch is manual.",
+        "expected": "review"
+      },
+      {
+        "input": "The switch has a manual setting.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.verbosity.signpost.001",
+    "language": "en",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "it should be noted that"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "The lead-in may repeat a signal supplied by context.",
+    "suggestion": "Start with the claim when the emphasis is unnecessary.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "It should be noted that access requires a badge.",
+        "expected": "review"
+      },
+      {
+        "input": "Access requires a badge.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.verbosity.purpose.001",
+    "language": "en",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "for the purpose of"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "A long purpose construction may obscure the action.",
+    "suggestion": "Consider a direct infinitive where the relationship stays the same.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "We reserved this room for the purpose of meeting clients.",
+        "expected": "review"
+      },
+      {
+        "input": "We reserved this room to meet clients.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.verbosity.frame.001",
+    "language": "en",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "in today's fast-paced world"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "The broad opening gives little context about the subject.",
+    "suggestion": "Introduce the concrete topic early.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "In today's fast-paced world, library space matters.",
+        "expected": "review"
+      },
+      {
+        "input": "The library has three rooms available for study.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.redundancy.advance.001",
+    "language": "en",
+    "category": "redundancy",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "plan ahead in advance"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Two expressions of anticipation accompany the verb.",
+    "suggestion": "Keep an explicit deadline or distinction when it matters.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "We should plan ahead in advance for the move.",
+        "expected": "review"
+      },
+      {
+        "input": "We should plan for the move before June.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.redundancy.overlap.001",
+    "language": "en",
+    "category": "redundancy",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "each and every"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "The paired determiners add emphasis.",
+    "suggestion": "Keep the emphasis if it carries an assurance the text needs.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "We inspect each and every crate.",
+        "expected": "review"
+      },
+      {
+        "input": "We inspect each crate before shipment.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.redundancy.repeat_again.001",
+    "language": "en",
+    "category": "redundancy",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "repeat it again"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Check whether the adverb indicates an additional repetition.",
+    "suggestion": "Remove it only if the intended number of repetitions stays the same.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "If the indicator stays lit, repeat it again.",
+        "expected": "review"
+      },
+      {
+        "input": "If the indicator stays lit, repeat the test.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.vagueness.sources.001",
+    "language": "en",
+    "category": "vagueness",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "some observers"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "The attribution leaves the source unclear.",
+    "suggestion": "Name the source if it is known and can be disclosed.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Some observers expressed concern about the delay.",
+        "expected": "review"
+      },
+      {
+        "input": "The repair team expressed concern about the delay.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.vagueness.actors.001",
+    "language": "en",
+    "category": "vagueness",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "various stakeholders"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "The collective noun leaves the participants unspecified.",
+    "suggestion": "Identify the participants if the document supports it.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Various stakeholders agreed to the timetable.",
+        "expected": "review"
+      },
+      {
+        "input": "The stewards and volunteers agreed to the timetable.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.inflation.praise.001",
+    "language": "en",
+    "category": "inflation",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "truly transformative experience"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "The claim may outrun the description.",
+    "suggestion": "Name a benefit already supported in the copy.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The visit offers a truly transformative experience.",
+        "expected": "review"
+      },
+      {
+        "input": "The visit includes a guided walk.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.inflation.unmatched.001",
+    "language": "en",
+    "category": "inflation",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "unmatched excellence"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "The comparative claim needs a reference point.",
+    "suggestion": "Describe the service or substantiate the comparison.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The studio promises unmatched excellence.",
+        "expected": "review"
+      },
+      {
+        "input": "The studio releases two restored films each month.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.inflation.unique.001",
+    "language": "en",
+    "category": "inflation",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "one-of-a-kind opportunity"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "Uniqueness is a claim requiring support.",
+    "suggestion": "Use details from the source to explain what sets it apart.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "This workshop is a one-of-a-kind opportunity.",
+        "expected": "review"
+      },
+      {
+        "input": "The workshop takes place once a year.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.nominalization.decision.001",
+    "language": "en",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "make a determination as to"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "A support verb delays the decision itself.",
+    "suggestion": "Consider «determine», preserving agency and any qualification.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The panel will make a determination as to whether to extend the trial.",
+        "expected": "review"
+      },
+      {
+        "input": "The panel will determine whether to extend the trial.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.nominalization.assessment.001",
+    "language": "en",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "carry out an assessment of"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "The action is expressed through a noun and a support verb.",
+    "suggestion": "Consider «assess» where the verb covers the same scope.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "We will carry out an assessment of the process.",
+        "expected": "review"
+      },
+      {
+        "input": "We will assess the process.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.nominalization.review.001",
+    "language": "en",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "conduct a review of"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "A direct verb may clarify the action.",
+    "suggestion": "Keep any procedural meaning associated with a formal review.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "We intend to conduct a review of the timetable.",
+        "expected": "review"
+      },
+      {
+        "input": "We intend to review the timetable.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.nominalization.consider.001",
+    "language": "en",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "give consideration to"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "A noun phrase carries the main action.",
+    "suggestion": "Consider using the verb while retaining the modal.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The team should give consideration to the handover date.",
+        "expected": "review"
+      },
+      {
+        "input": "The team should consider the handover date.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.cohesion.signposting.001",
+    "language": "en",
+    "category": "cohesion",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "in this regard"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "The transition may leave the relationship implicit.",
+    "suggestion": "Check whether a specific link to the previous sentence would help.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "In this regard, the backup remains essential.",
+        "expected": "review"
+      },
+      {
+        "input": "The backup remains necessary for recovery.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.cohesion.transition.001",
+    "language": "en",
+    "category": "cohesion",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "with that being said"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "Review what the transition adds to the argument.",
+    "suggestion": "Keep a contrast marker if the contrast matters.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "With that being said, the deadline may change.",
+        "expected": "review"
+      },
+      {
+        "input": "The deadline may still change.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.lexicon.hedge.001",
+    "language": "en",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "in a manner of speaking"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "The hedge gives little indication of scope.",
+    "suggestion": "Say what the agreement covers if the scope is already known.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The two tests agree, in a manner of speaking.",
+        "expected": "review"
+      },
+      {
+        "input": "The two tests agree on the range.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.lexicon.time.001",
+    "language": "en",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "at this point in time"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "The time reference may be too broad for a deadline.",
+    "suggestion": "Use the precise time if it is known.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "At this point in time the form is open.",
+        "expected": "review"
+      },
+      {
+        "input": "The form is open until Thursday.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.lexicon.capacity.001",
+    "language": "en",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "in a position to be able to"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "Several phrases express capacity.",
+    "suggestion": "Keep a distinction between capacity and authorisation where intended.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "We are in a position to be able to inspect the site.",
+        "expected": "review"
+      },
+      {
+        "input": "We can inspect the site.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.parallelism.formula.001",
+    "language": "en",
+    "category": "parallelism",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "it is not merely a question of"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "strong",
+    "profiles_disabled": [],
+    "message": "The framing establishes a contrast that readers may need.",
+    "suggestion": "Check that the following clause supplies the other side.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "It is not merely a question of adding staff.",
+        "expected": "review"
+      },
+      {
+        "input": "Staffing is only part of the decision.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.voice.ceremony.001",
+    "language": "en",
+    "category": "voice",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "please be advised that"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "legal",
+      "academic"
+    ],
+    "message": "The formula uses a formal notice register.",
+    "suggestion": "Keep it where an official notice requires it.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Please be advised that the desk is closed.",
+        "expected": "review"
+      },
+      {
+        "input": "The desk is closed today.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.voice.correspondence.001",
+    "language": "en",
+    "category": "voice",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "i am writing to inform you that"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "legal",
+      "academic"
+    ],
+    "message": "The introduction can delay the purpose of the email.",
+    "suggestion": "Lead with the news if the relationship and genre allow it.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "I am writing to inform you that the order is ready.",
+        "expected": "review"
+      },
+      {
+        "input": "Your order is ready for collection.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.parallelism.unpaired.001",
+    "language": "en",
+    "category": "parallelism",
+    "matcher": {
+      "type": "builtin",
+      "value": "en_parallel"
+    },
+    "scope": "paragraph",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "The first half of a contrast has no visible counterpart.",
+    "suggestion": "Check whether the paragraph supplies a second perspective.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "On the one hand, the new map shows the trail.",
+        "expected": "review"
+      },
+      {
+        "input": "On the one hand, the map is clear. On the other hand, it is out of date.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.cohesion.stack.001",
+    "language": "en",
+    "category": "cohesion",
+    "matcher": {
+      "type": "builtin",
+      "value": "en_connectors"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Two transitions carry related meanings.",
+    "suggestion": "Keep the one that best states the relationship.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "However, nevertheless, the route remains open.",
+        "expected": "review"
+      },
+      {
+        "input": "However, the route remains open.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.voice.address.001",
+    "language": "en",
+    "category": "voice",
+    "matcher": {
+      "type": "builtin",
+      "value": "en_address"
+    },
+    "scope": "paragraph",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Informal and ceremonial forms of address occur together.",
+    "suggestion": "Check that the switch in register suits the audience.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Hey folks, please be advised that the desk is closed.",
+        "expected": "review"
+      },
+      {
+        "input": "Please be advised that the desk is closed.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.lexicon.us_organisation.001",
+    "language": "en-US",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "organisation"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "neutral",
+      "technical",
+      "email",
+      "conversational",
+      "academic",
+      "marketing",
+      "legal"
+    ],
+    "message": "The term may be out of step with the selected regional spelling.",
+    "suggestion": "Review «organization» where the term is ordinary prose.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The organisation published the minutes after the meeting.",
+        "expected": "review"
+      },
+      {
+        "input": "The organization published the minutes after the meeting.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "en.lexicon.us_centre.001",
+    "language": "en-US",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "city centre"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "neutral",
+      "technical",
+      "email",
+      "conversational",
+      "academic",
+      "marketing",
+      "legal"
+    ],
+    "message": "The term may be out of step with the selected regional spelling.",
+    "suggestion": "Review «city center» where the term is ordinary prose.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "The festival takes place in the city centre.",
+        "expected": "review"
+      },
+      {
+        "input": "The festival takes place in the city center.",
+        "expected": "no_match"
+      }
+    ]
+  }
+]

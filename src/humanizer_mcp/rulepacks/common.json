@@ -1,0 +1,207 @@
+[
+  {
+    "id": "common.punctuation.comma_space.001",
+    "language": "common",
+    "category": "punctuation",
+    "matcher": {
+      "type": "builtin",
+      "value": "comma_space"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "high",
+    "fix_strategy": "safe_patch",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Hay un espacio antes de la coma. / There is a space before the comma.",
+    "suggestion": "Quita el espacio anterior. / Remove the space before the comma.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Las bombas funcionan , incluso con lluvia.",
+        "expected": "patch"
+      },
+      {
+        "input": "Las bombas funcionan, incluso con lluvia.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "common.punctuation.word_space.001",
+    "language": "common",
+    "category": "punctuation",
+    "matcher": {
+      "type": "builtin",
+      "value": "word_space"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "high",
+    "fix_strategy": "safe_patch",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "Separación irregular entre palabras de una frase. / Inconsistent spacing within a sentence.",
+    "suggestion": "Usa un espacio. / Use a single space.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "El cable deja  una marca en la roca.",
+        "expected": "patch"
+      },
+      {
+        "input": "El cable deja una marca en la roca.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "common.punctuation.repeated_comma.001",
+    "language": "common",
+    "category": "punctuation",
+    "matcher": {
+      "type": "builtin",
+      "value": "repeated_comma"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "Se repite la coma. / A comma is repeated.",
+    "suggestion": "Comprueba si sobra un signo. / Check whether one mark is extra.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "La rueda gira,, pero hace ruido.",
+        "expected": "review"
+      },
+      {
+        "input": "La rueda gira, pero hace ruido.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "common.redundancy.echo.001",
+    "language": "common",
+    "category": "redundancy",
+    "matcher": {
+      "type": "builtin",
+      "value": "echo"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Se repite una palabra contigua. / A neighbouring word is repeated.",
+    "suggestion": "Comprueba si ambas apariciones cumplen una función. / Check whether both occurrences serve a purpose.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "El grupo compara resultados resultados antes de cerrar.",
+        "expected": "review"
+      },
+      {
+        "input": "El grupo compara los resultados antes de cerrar.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "common.rhythm.sentence_length.001",
+    "language": "common",
+    "category": "rhythm",
+    "matcher": {
+      "type": "builtin",
+      "value": "long_sentence"
+    },
+    "scope": "sentence",
+    "severity": "info",
+    "default_certainty": "medium",
+    "fix_strategy": "report_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La frase supera la longitud habitual del perfil. / The sentence exceeds the profile’s usual length.",
+    "suggestion": "Identifica las ideas principales antes de dividir la frase. / Identify the main ideas before splitting the sentence.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "A long sentence with many subordinate clauses can complicate reading when readers need to keep track of the person who acts and the sequence in which the work happens and the signs that distinguish one step from another.",
+        "expected": "review"
+      },
+      {
+        "input": "The team records each step on a separate line.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "common.rhythm.serial_openers.001",
+    "language": "common",
+    "category": "rhythm",
+    "matcher": {
+      "type": "builtin",
+      "value": "serial_openers"
+    },
+    "scope": "paragraph",
+    "severity": "info",
+    "default_certainty": "medium",
+    "fix_strategy": "report_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "Varias frases comparten el mismo comienzo. / Several sentences share an opener.",
+    "suggestion": "Revisa si la repetición ayuda a seguir el argumento. / Check whether the repetition guides the reader.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "El equipo descansa. El equipo repasa el plan. El equipo llama a casa.",
+        "expected": "review"
+      },
+      {
+        "input": "El equipo descansa y después llama a casa.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "common.format.emphasis_density.001",
+    "language": "common",
+    "category": "format",
+    "matcher": {
+      "type": "builtin",
+      "value": "emphasis_density"
+    },
+    "scope": "paragraph",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "El párrafo contiene varios énfasis. / The paragraph contains several spans of emphasis.",
+    "suggestion": "Reserva el resaltado para las prioridades editoriales. / Reserve highlighting for editorial priorities.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Revisa **el índice**, **la tabla** y **el mapa** antes de imprimir.",
+        "expected": "review"
+      },
+      {
+        "input": "Revisa el índice, la tabla y el mapa antes de imprimir.",
+        "expected": "no_match"
+      }
+    ]
+  }
+]

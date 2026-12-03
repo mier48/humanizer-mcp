@@ -1,0 +1,36 @@
+services:
+  humanizer:
+    build:
+      context: .
+      args:
+        INSTALL_OPENAI: ${INSTALL_OPENAI:-0}
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 64
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      HUMANIZER_TRANSPORT: http
+      HUMANIZER_HOST: 0.0.0.0
+      HUMANIZER_PORT: 8000
+      HUMANIZER_AUTH_MODE: ${HUMANIZER_COMPOSE_AUTH_MODE:-static}
+      HUMANIZER_TOKEN: ${HUMANIZER_TOKEN:-}
+      HUMANIZER_PUBLIC_URL: ${HUMANIZER_PUBLIC_URL:?Set the public HTTPS origin of the TLS proxy}
+      HUMANIZER_OAUTH_ISSUER: ${HUMANIZER_OAUTH_ISSUER:-}
+      HUMANIZER_OAUTH_JWKS_URL: ${HUMANIZER_OAUTH_JWKS_URL:-}
+      HUMANIZER_OAUTH_REQUIRED_SCOPES: ${HUMANIZER_OAUTH_REQUIRED_SCOPES:-["humanizer:edit"]}
+      HUMANIZER_PROVIDER: ${HUMANIZER_PROVIDER:-none}
+      HUMANIZER_ALLOW_EXTERNAL_REWRITE: ${HUMANIZER_ALLOW_EXTERNAL_REWRITE:-false}
+      HUMANIZER_PROVIDER_MODEL: ${HUMANIZER_PROVIDER_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    networks: [editorial]
+    stop_grace_period: 15s
+
+networks:
+  editorial:
+    driver: bridge

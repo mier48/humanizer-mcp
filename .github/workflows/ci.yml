@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: '0.12.0'
+      - run: uv sync --locked --python ${{ matrix.python }} --extra openai
+      - run: uv run --locked --extra openai ruff check .
+      - run: uv run --locked --extra openai ruff format --check .
+      - run: uv run --locked --extra openai mypy
+      - run: uv run --locked --extra openai pytest --cov=humanizer_mcp --cov-report=term-missing --cov-report=json
+      - name: Require 85% line coverage in the editorial engine
+        run: |
+          uv run --locked python - <<'PY'
+          import json
+          from pathlib import Path
+          files = json.loads(Path("coverage.json").read_text())["files"]
+          engine = [item["summary"] for name, item in files.items() if "/engine/" in name]
+          statements = sum(item["num_statements"] for item in engine)
+          covered = sum(item["covered_lines"] for item in engine)
+          assert statements and covered / statements >= 0.85, (covered, statements)
+          print(f"{covered}/{statements} editorial engine lines covered")
+          PY
+      - run: uv run --locked python benchmarks/evaluate.py --quality-only
+      - name: Build and verify the installed wheel
+        if: matrix.python == '3.12'
+        run: |
+          uv build --no-sources
+          uv venv --python 3.12 "$RUNNER_TEMP/humanizer-wheel"
+          uv export --locked --no-dev --no-emit-project --format requirements.txt -o "$RUNNER_TEMP/humanizer-requirements.txt"
+          uv pip sync --python "$RUNNER_TEMP/humanizer-wheel/bin/python" "$RUNNER_TEMP/humanizer-requirements.txt"
+          uv pip install --offline --no-deps --python "$RUNNER_TEMP/humanizer-wheel/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/humanizer-wheel/bin/humanizer" profiles --json
+          printf 'El farol deja  una sombra junto a la puerta.\n' | "$RUNNER_TEMP/humanizer-wheel/bin/humanizer" rewrite --language es-ES
+      - name: Measure warm and cold latency
+        if: matrix.python == '3.12'
+        run: uv run --locked python benchmarks/evaluate.py --runs 20 --cold-runs 5 --output latency.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: matrix.python == '3.12'
+        with:
+          name: editorial-evaluation
+          path: |
+            latency.json
+            coverage.json
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: docker build --tag humanizer-mcp:ci .
+      - name: Verify offline wheel, non-root UID and read-only HTTP runtime
+        run: |
+          docker run --rm --network none --read-only --entrypoint id humanizer-mcp:ci -u | grep -Fx 10001
+          docker run --rm --network none --read-only --entrypoint humanizer humanizer-mcp:ci profiles --json
+          container=$(docker run --detach --read-only --tmpfs /tmp \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -p 127.0.0.1:8010:8000 \
+            -e HUMANIZER_AUTH_MODE=static \
+            -e HUMANIZER_TOKEN=ci-container-test-token-at-least-32-characters \
+            -e HUMANIZER_PUBLIC_URL=https://ci.example.org humanizer-mcp:ci)
+          trap 'docker rm -f "$container"' EXIT
+          curl --retry 20 --retry-all-errors --retry-delay 1 --max-time 3 --fail \
+            http://127.0.0.1:8010/healthz
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8010/mcp)" = 401
+          curl --max-time 5 --fail-with-body http://127.0.0.1:8010/mcp \
+            -H 'Authorization: Bearer ci-container-test-token-at-least-32-characters' \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | grep -F '"analyze_text"'

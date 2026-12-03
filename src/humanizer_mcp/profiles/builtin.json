@@ -1,0 +1,228 @@
+[
+  {
+    "id": "neutral",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation",
+      "voice"
+    ],
+    "max_intensity": "strong",
+    "formality": "source register",
+    "address": "preserve source address",
+    "preferred_length": "preserve",
+    "long_sentence_words": 35,
+    "guidance": [
+      "Keep the source’s level of formality and emphasis."
+    ]
+  },
+  {
+    "id": "technical",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation"
+    ],
+    "max_intensity": "conservative",
+    "formality": "precise and direct",
+    "address": "retain the document’s address and imperative conventions",
+    "preferred_length": "preserve",
+    "long_sentence_words": 34,
+    "guidance": [
+      "Preserve preconditions, defaults, required actions and technical terminology."
+    ]
+  },
+  {
+    "id": "business",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation",
+      "voice"
+    ],
+    "max_intensity": "balanced",
+    "formality": "professional",
+    "address": "respect established business address",
+    "preferred_length": "concise",
+    "long_sentence_words": 32,
+    "guidance": [
+      "Keep ownership, commitments and deadlines explicit.",
+      "Follow the chosen English spelling convention where it applies to ordinary prose."
+    ]
+  },
+  {
+    "id": "email",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "punctuation",
+      "voice"
+    ],
+    "max_intensity": "balanced",
+    "formality": "appropriate to the relationship",
+    "address": "keep the sender’s chosen form of address",
+    "preferred_length": "concise",
+    "long_sentence_words": 30,
+    "guidance": [
+      "Retain the purpose of the message, requested action and deadline."
+    ]
+  },
+  {
+    "id": "blog",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation",
+      "voice"
+    ],
+    "max_intensity": "strong",
+    "formality": "accessible",
+    "address": "keep the established relationship with readers",
+    "preferred_length": "preserve",
+    "long_sentence_words": 31,
+    "guidance": [
+      "Express claims through concrete details already in the source.",
+      "Follow the selected English spelling convention where the source allows it."
+    ]
+  },
+  {
+    "id": "conversational",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "cohesion",
+      "lexicon",
+      "punctuation",
+      "voice"
+    ],
+    "max_intensity": "balanced",
+    "formality": "informal where already present",
+    "address": "keep the speaker’s forms of address",
+    "preferred_length": "preserve",
+    "long_sentence_words": 28,
+    "guidance": [
+      "Preserve the speaker’s colloquialisms where they serve the voice."
+    ]
+  },
+  {
+    "id": "academic",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation"
+    ],
+    "max_intensity": "conservative",
+    "formality": "formal scholarly",
+    "address": "preserve scholarly person and register",
+    "preferred_length": "preserve",
+    "long_sentence_words": 42,
+    "guidance": [
+      "Keep hedging, attribution and citations attached to the relevant claims."
+    ]
+  },
+  {
+    "id": "marketing",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "inflation",
+      "nominalization",
+      "rhythm",
+      "parallelism",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation",
+      "voice"
+    ],
+    "max_intensity": "balanced",
+    "formality": "source emphasis when grounded",
+    "address": "preserve the existing reader relationship",
+    "preferred_length": "preserve",
+    "long_sentence_words": 32,
+    "guidance": [
+      "Preserve justified emphasis and limit all claims to supported details."
+    ]
+  },
+  {
+    "id": "legal",
+    "version": "1.0.0",
+    "active_categories": [
+      "verbosity",
+      "redundancy",
+      "vagueness",
+      "nominalization",
+      "cohesion",
+      "lexicon",
+      "format",
+      "punctuation"
+    ],
+    "max_intensity": "conservative",
+    "formality": "precise and formal",
+    "address": "preserve named legal roles and established address",
+    "preferred_length": "preserve",
+    "long_sentence_words": 48,
+    "guidance": [
+      "Preserve all parties, obligations, exceptions, deadlines and terms of art."
+    ]
+  }
+]

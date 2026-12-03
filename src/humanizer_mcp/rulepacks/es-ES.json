@@ -1,0 +1,797 @@
+[
+  {
+    "id": "es.verbosity.metadiscourse.001",
+    "language": "es-ES",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "es importante señalar que"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Valora si el preámbulo aporta énfasis necesario.",
+    "suggestion": "Si el énfasis no es deliberado, empieza por la afirmación.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Es importante señalar que el servicio ya está activo.",
+        "expected": "review"
+      },
+      {
+        "input": "La nota señala cuándo se activó el servicio.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.verbosity.frame.001",
+    "language": "es-ES",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "en el contexto actual"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "El marco temporal puede ser impreciso.",
+    "suggestion": "Si la fecha es relevante, pide al autor que la concrete.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "En el contexto actual, el equipo trabaja desde casa.",
+        "expected": "review"
+      },
+      {
+        "input": "El equipo trabaja desde casa desde abril.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.verbosity.signpost.001",
+    "language": "es-ES",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "cabe destacar que"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "La llamada de atención puede retrasar la afirmación.",
+    "suggestion": "Conserva el énfasis si distingue una excepción.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Cabe destacar que el acceso requiere una llave.",
+        "expected": "review"
+      },
+      {
+        "input": "El acceso requiere una llave.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.verbosity.purpose.001",
+    "language": "es-ES",
+    "category": "verbosity",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "con el objetivo de poder"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "La expresión alarga una relación de finalidad.",
+    "suggestion": "Valora «para» si mantiene la capacidad que se quiere expresar.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Abrimos la puerta con el objetivo de poder ventilar.",
+        "expected": "review"
+      },
+      {
+        "input": "Abrimos la puerta para ventilar.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.redundancy.advance.001",
+    "language": "es-ES",
+    "category": "redundancy",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "planificar con antelación"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "El verbo suele incorporar la idea de anticipación.",
+    "suggestion": "Mantén la referencia si indica un plazo o una planificación especialmente temprana.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Necesitamos planificar con antelación la mudanza.",
+        "expected": "review"
+      },
+      {
+        "input": "Necesitamos planificar la mudanza antes de junio.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.redundancy.repeat_again.001",
+    "language": "es-ES",
+    "category": "redundancy",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "volver a repetir"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Revisa si la expresión señala una repetición adicional o resulta redundante.",
+    "suggestion": "Si solo se prevé una repetición, usa el verbo una vez.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Podemos volver a repetir la prueba.",
+        "expected": "review"
+      },
+      {
+        "input": "Podemos repetir la prueba mañana.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.vagueness.actors.001",
+    "language": "es-ES",
+    "category": "vagueness",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "diversos actores"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "La atribución queda abierta.",
+    "suggestion": "Identifica a los participantes si ya se conocen.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Diversos actores participaron en el acuerdo.",
+        "expected": "review"
+      },
+      {
+        "input": "Dos asociaciones vecinales participaron en el acuerdo.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.vagueness.aspects.001",
+    "language": "es-ES",
+    "category": "vagueness",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "determinados aspectos"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "El referente identificable puede quedar oculto.",
+    "suggestion": "Pide al autor que nombre los apartados pertinentes.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Debemos revisar determinados aspectos del informe.",
+        "expected": "review"
+      },
+      {
+        "input": "Debemos revisar la bibliografía del informe.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.inflation.praise.001",
+    "language": "es-ES",
+    "category": "inflation",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "experiencia sin precedentes"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "El superlativo implica una comparación verificable.",
+    "suggestion": "Especifica la ventaja que esté sustentada en el texto.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Ofrecemos una experiencia sin precedentes.",
+        "expected": "review"
+      },
+      {
+        "input": "La visita incluye un recorrido de dos horas.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.inflation.change.001",
+    "language": "es-ES",
+    "category": "inflation",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "cambio de paradigma"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "La expresión anuncia un cambio de gran alcance.",
+    "suggestion": "Explica qué cambia si esa información ya figura en el documento.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "La reforma supone un cambio de paradigma.",
+        "expected": "review"
+      },
+      {
+        "input": "La reforma transfiere la gestión al municipio.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.inflation.unique.001",
+    "language": "es-ES",
+    "category": "inflation",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "oportunidad única e irrepetible"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [
+      "legal"
+    ],
+    "message": "Se acumulan afirmaciones de excepcionalidad.",
+    "suggestion": "Conserva el énfasis que pueda justificarse.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "El ciclo reúne una oportunidad única e irrepetible.",
+        "expected": "review"
+      },
+      {
+        "input": "El ciclo se celebra una vez al año.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.nominalization.review.001",
+    "language": "es-ES",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "realizar una revisión de"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Una perífrasis puede retrasar el verbo principal.",
+    "suggestion": "Considera «revisar» y conserva el tiempo verbal.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Puedes realizar una revisión de la configuración.",
+        "expected": "review"
+      },
+      {
+        "input": "Puedes revisar la configuración.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.nominalization.evaluate.001",
+    "language": "es-ES",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "llevar a cabo una evaluación de"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "El sustantivo gobierna una construcción larga.",
+    "suggestion": "Valora emplear «evaluar» y conservar sujeto, plazo y modalidad.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Vamos a llevar a cabo una evaluación de las solicitudes.",
+        "expected": "review"
+      },
+      {
+        "input": "Evaluaremos las solicitudes.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.nominalization.use.001",
+    "language": "es-ES",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "hacer uso de"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "La expresión introduce un sustantivo de apoyo.",
+    "suggestion": "Considera «usar» si expresa la misma acción.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "El trámite permite hacer uso de la firma electrónica.",
+        "expected": "review"
+      },
+      {
+        "input": "El trámite admite firma electrónica.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.nominalization.notify.001",
+    "language": "es-ES",
+    "category": "nominalization",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "efectuar la notificación de"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "El verbo de apoyo puede sustituirse por uno específico.",
+    "suggestion": "Conserva la obligación y el objeto de la notificación.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "La oficina debe efectuar la notificación de la resolución.",
+        "expected": "review"
+      },
+      {
+        "input": "La oficina debe notificar la resolución.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.cohesion.same_transition.001",
+    "language": "es-ES",
+    "category": "cohesion",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "en este sentido"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La transición puede dejar implícita la relación entre ideas.",
+    "suggestion": "Aclara el vínculo con la frase anterior si es pertinente.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "En este sentido, el servicio admite varios idiomas.",
+        "expected": "review"
+      },
+      {
+        "input": "El servicio admite varios idiomas.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.cohesion.conclusion.001",
+    "language": "es-ES",
+    "category": "cohesion",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "a modo de conclusión"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La señal de cierre puede ser redundante con la estructura.",
+    "suggestion": "Mantén la señal si guía al lector en un pasaje largo.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "A modo de conclusión, el ensayo confirma la hipótesis.",
+        "expected": "review"
+      },
+      {
+        "input": "El ensayo confirma la hipótesis inicial.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.cohesion.aside.001",
+    "language": "es-ES",
+    "category": "cohesion",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "dicho lo anterior"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La transición dice poco sobre la relación entre los argumentos.",
+    "suggestion": "Considera una transición que exprese la relación real.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Dicho lo anterior, conviene valorar el coste.",
+        "expected": "review"
+      },
+      {
+        "input": "El coste exige una valoración adicional.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.lexicon.hedge.001",
+    "language": "es-ES",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "de alguna manera"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La locución expresa una indeterminación.",
+    "suggestion": "Conserva la incertidumbre si es real y explica su alcance.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "La revisión de permisos modificó de alguna manera el proceso.",
+        "expected": "review"
+      },
+      {
+        "input": "La revisión de permisos añadió una comprobación al proceso.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.lexicon.existence.001",
+    "language": "es-ES",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "a día de hoy"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La locución puede ser menos precisa que una fecha ya conocida.",
+    "suggestion": "Usa una fecha si figura en el texto y en otro caso conserva el marco temporal.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "A día de hoy, el plazo sigue abierto.",
+        "expected": "review"
+      },
+      {
+        "input": "El plazo sigue abierto hasta el miércoles.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.lexicon.filler.001",
+    "language": "es-ES",
+    "category": "lexicon",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "en lo que respecta a"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "suggest_only",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La locución puede alejar el asunto del verbo.",
+    "suggestion": "Valora iniciar la oración por el asunto.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "En lo que respecta a la privacidad, ciframos las copias.",
+        "expected": "review"
+      },
+      {
+        "input": "Ciframos las copias de seguridad.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.parallelism.formula.001",
+    "language": "es-ES",
+    "category": "parallelism",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "no solo se trata de"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "strong",
+    "profiles_disabled": [],
+    "message": "La estructura añade énfasis y jerarquía entre dos ideas.",
+    "suggestion": "Conserva esa jerarquía si expresa el argumento.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "No solo se trata de reducir el plazo, sino de simplificar el trámite.",
+        "expected": "review"
+      },
+      {
+        "input": "Reducir el plazo y simplificar el trámite son objetivos distintos.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.voice.pomp.001",
+    "language": "es-ES",
+    "category": "voice",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "tenga a bien"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "legal",
+      "academic"
+    ],
+    "message": "La fórmula eleva el grado de ceremonia.",
+    "suggestion": "Adapta el tratamiento al destinatario según el perfil.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Le rogamos que tenga a bien remitir el impreso.",
+        "expected": "review"
+      },
+      {
+        "input": "Le rogamos que remita el impreso.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.voice.ceremony.001",
+    "language": "es-ES",
+    "category": "voice",
+    "matcher": {
+      "type": "literal_phrase",
+      "value": "por medio de la presente"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [
+      "legal",
+      "academic"
+    ],
+    "message": "La fórmula es propia de un registro ceremonioso.",
+    "suggestion": "En un correo directo, considera empezar por el motivo.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Por medio de la presente, confirmamos su cita.",
+        "expected": "review"
+      },
+      {
+        "input": "Confirmamos su cita para mañana.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.parallelism.unpaired.001",
+    "language": "es-ES",
+    "category": "parallelism",
+    "matcher": {
+      "type": "builtin",
+      "value": "es_parallel"
+    },
+    "scope": "paragraph",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "balanced",
+    "profiles_disabled": [],
+    "message": "La apertura anuncia una segunda perspectiva.",
+    "suggestion": "Si hay una segunda perspectiva, hazla visible.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Por un lado, el registro mejora el seguimiento.",
+        "expected": "review"
+      },
+      {
+        "input": "Por un lado, registra el cambio. Por otro, verifica el sello.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.cohesion.stack.001",
+    "language": "es-ES",
+    "category": "cohesion",
+    "matcher": {
+      "type": "builtin",
+      "value": "es_connectors"
+    },
+    "scope": "sentence",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "Se acumulan transiciones con una función similar.",
+    "suggestion": "Conserva la transición que mejor describa la relación.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Sin embargo, no obstante, seguiremos con la reunión.",
+        "expected": "review"
+      },
+      {
+        "input": "Sin embargo, seguiremos con la reunión.",
+        "expected": "no_match"
+      }
+    ]
+  },
+  {
+    "id": "es.voice.address.001",
+    "language": "es-ES",
+    "category": "voice",
+    "matcher": {
+      "type": "builtin",
+      "value": "es_address"
+    },
+    "scope": "paragraph",
+    "severity": "minor",
+    "default_certainty": "medium",
+    "fix_strategy": "contextual_rewrite",
+    "minimum_intensity": "conservative",
+    "profiles_disabled": [],
+    "message": "El párrafo combina tratamientos distintos.",
+    "suggestion": "Comprueba si el cambio de destinatario es deliberado.",
+    "source": "Original editorial rule · docs/rules.md",
+    "version": "1.0.0",
+    "examples": [
+      {
+        "input": "Tú puedes abrir la cuenta. Usted decide cuándo cerrarla.",
+        "expected": "review"
+      },
+      {
+        "input": "Tú puedes abrir la cuenta y decidir cuándo cerrarla.",
+        "expected": "no_match"
+      }
+    ]
+  }
+]
